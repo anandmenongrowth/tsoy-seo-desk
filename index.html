@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>SOY SEO Desk</title>
+<title>TSOY SEO Desk</title>
 <style>
 :root{--mag:#ed1f5d;--yel:#fcc80b;--mar:#8b0000;--ink:#1d1a1f;--mut:#6b6570;--line:#e6e1e8;--bg:#faf8fb;--card:#fff;--ok:#1b7f4b;--warn:#b26a00;--bad:#b3261e}
 *{box-sizing:border-box}
@@ -63,15 +63,15 @@ tr.click{cursor:pointer}tr.click:hover{background:#fdf3f6}
 </style>
 </head>
 <body>
-<header><h1>SOY <span>SEO Desk</span></h1><nav id="nav"></nav></header>
+<header><h1>TSOY <span>SEO Desk</span></h1><nav id="nav"></nav></header>
 <main id="app"></main>
 <div id="toast"></div>
 <script>
-/* SOY SEO Desk. Static page: holds no data. Talks to the private data repo through the GitHub API with a token kept in this browser. */
+/* TSOY SEO Desk. Static page: holds no data. Talks to the private data repo through the GitHub API with a token kept in this browser. */
 const API = 'https://api.github.com/repos/';
-const DEFAULT_REPO = 'anandmenongrowth/soy-seo-desk-data';
+const DEFAULT_REPO = 'anandmenongrowth/tsoy-seo-desk-data';
 const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const S = {conn:LS.get('soy_conn',null), tab:LS.get('soy_tab','optimize'), inv:null, jobs:[], topics:null, kwFiles:[], brandFiles:[], job:null, page:null, filter:{q:'',type:'all',status:'all',sort:'title'}, mode:'text', poll:null};
+const S = {conn:LS.get('tsoy_conn',null), tab:LS.get('tsoy_tab','optimize'), inv:null, jobs:[], topics:null, kwFiles:[], brandFiles:[], job:null, page:null, filter:{q:'',type:'all',status:'all',sort:'title'}, mode:'text', poll:null};
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64e = s => btoa(unescape(encodeURIComponent(s)));
@@ -119,13 +119,13 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied'
 /* ---------- shell ---------- */
 const TABS=[['optimize','Optimize'],['pages','Pages'],['topics','Topics'],['keywords','Keywords'],['brand','Brand']];
 function nav(){$('#nav').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'<button data-tab="settings" class="'+(S.tab==='settings'?'on':'')+'">⚙</button>'}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.tab;LS.set('soy_tab',S.tab);S.job=null;S.page=null;render()}});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.tab;LS.set('tsoy_tab',S.tab);S.job=null;S.page=null;render()}});
 function render(){nav();if(!S.conn){return connectView()}({optimize:optView,pages:pagesView,topics:topicsView,keywords:kwView,brand:brandView,settings:settingsView}[S.tab]||optView)()}
 function connectView(){
   $('#app').innerHTML='<div class="card" style="max-width:520px;margin:40px auto"><h2>Connect</h2><p class="mut">This page stores nothing. It reads and writes the private data repo with a GitHub token that stays in this browser. Ask the owner for access to the repo, then create a fine-grained token limited to that repo with <b>Contents: read and write</b>.</p><label>Your name (for the page log)</label><input type="text" id="c_who" placeholder="e.g. Priya"><label>Repo (owner/name)</label><input type="text" id="c_repo" value="'+DEFAULT_REPO+'"><label>Token</label><input type="password" id="c_tok" placeholder="github_pat_..."><p><button class="btn" id="c_go">Connect</button></p></div>';
-  $('#c_go').onclick=async()=>{const who=$('#c_who').value.trim(),repo=$('#c_repo').value.trim(),token=$('#c_tok').value.trim();if(!repo||!token)return toast('Repo and token are needed');S.conn={repo,token,who};const r=await gh('');if(!r.ok){S.conn=null;return toast('Could not open that repo ('+r.status+'). Check the token and repo name.')}LS.set('soy_conn',S.conn);await boot()}}
+  $('#c_go').onclick=async()=>{const who=$('#c_who').value.trim(),repo=$('#c_repo').value.trim(),token=$('#c_tok').value.trim();if(!repo||!token)return toast('Repo and token are needed');S.conn={repo,token,who};const r=await gh('');if(!r.ok){S.conn=null;return toast('Could not open that repo ('+r.status+'). Check the token and repo name.')}LS.set('tsoy_conn',S.conn);await boot()}}
 function settingsView(){$('#app').innerHTML='<div class="card"><h2>Settings</h2><p>Connected to <b>'+esc(S.conn&&S.conn.repo)+'</b> as <b>'+esc(S.conn&&S.conn.who||'(no name)')+'</b>.</p><p><button class="btn sec" id="rn">Change my name</button> <button class="btn sec" id="dc">Disconnect</button></p><p class="mut">Jobs run in GitHub Actions. If a job stays queued for more than a few minutes, open the repo, Actions tab, and check that the CLAUDE_CODE_OAUTH_TOKEN secret exists.</p></div>';
-  $('#dc').onclick=()=>{if(confirm('Disconnect this browser?')){LS.del('soy_conn');S.conn=null;render()}};$('#rn').onclick=()=>{const n=prompt('Your name',S.conn.who||'');if(n!=null){S.conn.who=n.trim();LS.set('soy_conn',S.conn);settingsView()}}}
+  $('#dc').onclick=()=>{if(confirm('Disconnect this browser?')){LS.del('tsoy_conn');S.conn=null;render()}};$('#rn').onclick=()=>{const n=prompt('Your name',S.conn.who||'');if(n!=null){S.conn.who=n.trim();LS.set('tsoy_conn',S.conn);settingsView()}}}
 
 /* ---------- optimize ---------- */
 const TYPES=['','SERVICE','CONCEPT','PERSONAL','WORKSHOP','FAQ','HUB'];
@@ -215,7 +215,7 @@ function pageDetail(){
   '<p><button class="btn" id="d_save">Save</button> <button class="btn sec" id="d_opt">Optimize this page</button></p>'+
   '<h3>Page log</h3>'+((p.history||[]).slice().reverse().map(h=>'<div class="hist"><b>'+esc(h.event)+'</b> · '+esc(h.ts)+(h.job?' · '+esc(h.job):'')+'<br>'+esc(h.note)+'</div>').join('')||'<p class="mut">No history yet.</p>')+'</div>';
   $('#d_back').onclick=()=>{S.page=null;pagesView()};
-  $('#d_opt').onclick=()=>{S.prefill={page_id:p.id,url:p.url};S.mode='url';S.tab='optimize';S.page=null;LS.set('soy_tab','optimize');render()};
+  $('#d_opt').onclick=()=>{S.prefill={page_id:p.id,url:p.url};S.mode='url';S.tab='optimize';S.page=null;LS.set('tsoy_tab','optimize');render()};
   const dj=$('#d_job');if(dj)dj.onclick=e=>{e.preventDefault();S.tab='optimize';S.page=null;render();openJob(p.last_job)};
   $('#d_save').onclick=async()=>{const fields={primary_keyword:$('#f_primary_keyword').value.trim(),secondary_keywords:$('#f_secondary_keywords').value.split(',').map(s=>s.trim()).filter(Boolean),seo_title:$('#f_seo_title').value.trim(),meta_description:$('#f_meta_description').value.trim(),status:$('#f_status').value,type:$('#f_type').value.trim(),notes:$('#f_notes').value.trim()};
     const dup=S.inv.pages.find(x=>x.id!==p.id&&fields.primary_keyword&&x.primary_keyword&&x.primary_keyword.toLowerCase().trim()===fields.primary_keyword.toLowerCase());if(dup)return toast('Blocked: "'+fields.primary_keyword+'" is already the primary keyword of '+(dup.title||dup.id));
@@ -231,7 +231,7 @@ function topicsView(){
   $('#t_go').onclick=async()=>{await command('topics','topics',{note:$('#t_note').value.trim(),count:+$('#t_n').value});toast('Queued. Come back in a few minutes and reload.')};
   document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=async()=>{await command('topic-accept',b.dataset.acc,{});const t=ts.find(x=>x.id===b.dataset.acc);t.status='accepted';topicsView();toast('Accepted')});
   document.querySelectorAll('[data-rej]').forEach(b=>b.onclick=async()=>{await command('topic-reject',b.dataset.rej,{});ts.find(x=>x.id===b.dataset.rej).status='rejected';topicsView()});
-  document.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.write);S.prefill={page_id:'planned-'+t.id,note:'New page. Primary keyword to use: '+t.primary_keyword+'. Brief: '+(t.brief||'').replace(/\n/g,' ')};S.mode='text';S.tab='optimize';LS.set('soy_tab','optimize');render()})}
+  document.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.write);S.prefill={page_id:'planned-'+t.id,note:'New page. Primary keyword to use: '+t.primary_keyword+'. Brief: '+(t.brief||'').replace(/\n/g,' ')};S.mode='text';S.tab='optimize';LS.set('tsoy_tab','optimize');render()})}
 
 /* ---------- keywords ---------- */
 async function kwView(){
