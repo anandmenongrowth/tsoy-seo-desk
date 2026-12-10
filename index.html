@@ -32,6 +32,9 @@ textarea{min-height:240px;resize:vertical;font-family:inherit}
 @keyframes sp{to{transform:rotate(360deg)}}
 #flash{position:fixed;top:12px;left:50%;transform:translateX(-50%);max-width:640px;z-index:50;padding:12px 18px;border-radius:9px;background:#1f6b3a;color:#fff;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none}#flash.err{background:#9b1c1c}#flash.on{display:block}
 .opt{display:inline-block;margin:0 6px 6px 0}.btn.sec.chosen{background:var(--mar);color:#fff}.apbar{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--mar);border-radius:9px;padding:10px 14px;margin:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.agrid .card{margin:0!important;padding:10px 12px;font-size:14px}.agrid textarea{min-height:48px!important;font-size:13px}.agrid .btn.sm{padding:3px 8px;font-size:12px}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.agrid{grid-template-columns:1fr}}
+.sug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px}.sug div{background:#f7f3f8;border-radius:8px;padding:8px 10px}@media(max-width:1100px){.sug{grid-template-columns:1fr}}
 .ck{font-weight:700}.ck.y{color:var(--ok)}.ck.n{color:var(--bad)}.ck.u{color:var(--mut)}
 .mut{color:var(--mut);font-size:13px}
 .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#eee;color:#444;white-space:nowrap}
@@ -171,7 +174,7 @@ async function runOptimize(){
     await command('optimize',job,{mode:S.mode,url,text:'',page_id:pageId,page_type:type,note});
     flash('Received. The optimization job is queued and appears below; it takes about 5 to 10 minutes and updates itself.');await loadJobs();S.job=null;optView();
   }catch(e){flash('That did not go through: '+e.message+'. Nothing was queued.',true)}}
-const JOBFILES=[['package.md','Package'],['report.md','Report'],['final.html','WordPress HTML'],['schema.json','Schema'],['__doc','Tech-team doc'],['seo.json','Data']];
+const JOBFILES=[['package.md','Package'],['report.md','Report'],['final.html','WordPress HTML'],['schema.json','Schema'],['__doc','Tech-team doc']];
 function normAct(a,i){if(typeof a==='string')a={title:a.slice(0,90),detail:a,kind:'decide'};return {id:'a'+(i+1),kind:'decide',status:'open',recommended:'',input_prompt:'',where:'',title:'',detail:'',...a}}
 async function openJob(id){S.job={id,tab:'package.md',files:{},seo:null,meta:S.jobs.find(j=>j.id===id)||{}};S.pending=S.pending||{};S.draft=S.draft||{};optView();await Promise.all([loadJobFile(),loadSeo(),loadPending(id)]);jobView();startJobPoll()}
 async function loadSeo(){const j=S.job;if(!j)return;const t=await rawOr('jobs/'+j.id+'/seo.json',null);j.seo=t?safeJSON(t):null}
@@ -190,6 +193,11 @@ function actionCard(j,a){
     if(m==='custom')h+='<label>'+(a.kind==='input'?esc(a.input_prompt||'Your answer'):'What should be done instead')+'</label><textarea id="ta_'+esc(a.id)+'" style="min-height:60px" placeholder="Type here">'+esc(d.text||'')+'</textarea>';
     h+='<div class="mut" style="margin-top:4px">'+(m?(m==='custom'&&!(d.text||'').trim()?'<b style="color:var(--bad)">Type your answer above.</b>':'<b style="color:var(--ok)">Chosen.</b> It is applied when you press Apply all answers together.'):'Not answered yet.')+'</div>'}
   return h+'</div>'}
+function sugBlock(seo){const l=(seo&&seo.suggestions)||[];if(!l.length)return '';return '<details open style="margin:12px 0"><summary><b>Good to know ('+l.length+'): no answer needed</b></summary><div class="sug" style="margin-top:6px">'+l.map(x=>'<div><b>'+esc(x.title||'')+'</b><br>'+esc(x.detail||'')+'</div>').join('')+'</div></details>'}
+function viewMd(tab,f){const parts=f.replace(/\r/g,'').split(/\n(?=## )/);const head=parts[0].startsWith('## ')?'':parts.shift();let ps=parts;
+  if(tab==='package.md')ps=ps.filter(x=>!/^## (\d+\.\s*)?(Status|Author actions)/i.test(x));
+  if(tab==='report.md'){ps=ps.filter(x=>!/^## Author actions/i.test(x));const rank=x=>{const t=x.slice(3,40);return /^Summary/i.test(t)?0:/^Conflicts/i.test(t)?1:/^Readability/i.test(t)?2:/^Off-page/i.test(t)?3:/^Existing link/i.test(t)?4:10};ps=ps.map((x,i)=>[rank(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(z=>z[2])}
+  return md([head].concat(ps).join('\n\n'))}
 function applyBar(j,openN){const n=draftItems().length,pend=Object.keys(S.pending).filter(k=>k.startsWith(j.id+':')).length;if(pend&&!openActs().length)return '<div class="apbar"><span class="pill running">applying</span> '+pend+' answers are being applied in one run. This page updates by itself.</div>';
   return '<div class="apbar"><b>'+n+' of '+openActs().length+' answered</b><button class="btn sec sm" id="j_rec">Use the recommendation for every unanswered item</button><button class="btn" id="j_all"'+(n?'':' disabled')+'>Apply '+n+' answer'+(n===1?'':'s')+' together</button><span class="mut">One run for everything.</span></div>'}
 function openActs(){const j=S.job;return(j.seo&&j.seo.author_actions?j.seo.author_actions.map(normAct):[]).filter(a=>a.status!=='resolved'&&!S.pending[j.id+':'+a.id])}
@@ -210,14 +218,14 @@ function jobView(){
   if(j.tab==='__doc')body=docPanel(j,openN);
   else if(f==null&&!fin)body='<p class="mut">Nothing here yet. This file appears when the job finishes.</p>';
   else if(f==null)body='<p class="mut">Loading or not produced.</p>';
-  else if(j.tab.endsWith('.md'))body='<div class="md">'+md(f)+'</div>';
+  else if(j.tab.endsWith('.md'))body='<div class="md">'+(j.tab==='package.md'||j.tab==='report.md'?'<p class="mut">Everything that needs your decision is in the Author actions above. This tab is the detail behind it.</p>':'')+viewMd(j.tab,f)+'</div>';
   else body='<div class="codewrap"><button class="btn sm sec" data-copy="'+esc(encodeURIComponent(f))+'">Copy</button><pre style="background:#2a2630;color:#f1ecf4;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px">'+esc(f)+'</pre></div>';
   $('#app').innerHTML='<div class="card"><p><button class="btn sm sec" id="j_back">← All jobs</button></p><h2>'+esc(j.id)+' <span class="pill '+esc(m.state)+'">'+esc(m.state)+'</span></h2>'+
   (m.error?'<div class="warn bad">'+esc(m.error)+'</div>':'')+
   (m.conflicts?'<div class="warn bad"><b>Keyword conflict</b>: '+m.conflicts+' other page(s) already use this primary keyword. See the Report tab.</div>':'')+
   (m.primary_keyword?'<p><b>Primary keyword:</b> '+esc(m.primary_keyword)+(m.page_id?' &nbsp;·&nbsp; <b>Page:</b> '+esc(m.page_id):'')+'</p>':'')+
   (fin?'<p>'+(docReady(m,openN)?'<button class="btn" id="j_doc">⬇ Download tech-team document (.docx)</button> ':'<button class="btn" disabled style="opacity:.55">🔒 Tech-team document locked</button> <span class="mut">'+(openN?'Resolve the '+openN+' open author action'+(openN>1?'s':'')+' below to unlock it.':'Finishing the document… reload in a minute.')+'</span> ')+(m.page_id&&docReady(m,openN)?'<button class="btn sec" id="j_applied">Mark as applied in WordPress</button>':'')+'</p>':'')+
-  (fin&&seo?'<h3>Author actions: '+(openN?openN+' open of '+acts.length:'all '+acts.length+' resolved')+'</h3>'+(openN?'<p class="mut">Answer each item here. Every answer is applied to the package, the page HTML, the schema, the report and the tech-team document.</p>':'<div class="warn ok">Nothing left to decide. The tech-team document is complete.</div>')+acts.map(a=>actionCard(j,a)).join('')+(openN?applyBar(j,openN):''):'')+
+  (fin&&seo?'<h3>Author actions: '+(openN?openN+' open of '+acts.length:'all '+acts.length+' resolved')+'</h3>'+(openN?'<p class="mut">Answer each item here. Every answer is applied to the package, the page HTML, the schema, the report and the tech-team document.</p>':'<div class="warn ok">Nothing left to decide. The tech-team document is complete.</div>')+(openN?applyBar(j,openN):'')+'<div class="agrid">'+acts.map(a=>actionCard(j,a)).join('')+'</div>'+sugBlock(seo):'')+
   '<div class="tabs">'+JOBFILES.map(t=>'<button data-ft="'+t[0]+'" class="'+(j.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+body+
   '<p style="margin-top:14px"><button class="btn sec" id="j_reload">Reload</button> <button class="btn sec" id="j_del">Delete job</button></p></div>';
   $('#j_back').onclick=async()=>{S.job=null;await loadJobs();optView()};
