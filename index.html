@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SOY SEO Desk</title>
+<style>
+:root{--mag:#ed1f5d;--yel:#fcc80b;--mar:#8b0000;--ink:#1d1a1f;--mut:#6b6570;--line:#e6e1e8;--bg:#faf8fb;--card:#fff;--ok:#1b7f4b;--warn:#b26a00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--mar);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
+header h1 span{color:var(--yel)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:transparent;border:0;color:#f4d9dc;padding:7px 12px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:var(--mag);color:#fff}
+nav button:hover{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:14px 0 6px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input[type=text],input[type=url],input[type=password],select,textarea{width:100%;padding:9px 10px;border:1px solid #cfc8d3;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:240px;resize:vertical;font-family:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.btn{background:var(--mag);color:#fff;border:0;border-radius:7px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--mar);border:1px solid var(--mar)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled,body.busy .btn{opacity:.55;pointer-events:none}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#eee;color:#444;white-space:nowrap}
+.pill.ready,.pill.optimized,.pill.applied{background:#dff3e8;color:var(--ok)}
+.pill.running,.pill.queued{background:#fff2c4;color:#7a5b00}
+.pill.needs-author{background:#ffe4cc;color:var(--warn)}
+.pill.failed,.pill.removed{background:#fde0de;color:var(--bad)}
+.pill.planned{background:#e6e0f7;color:#4b3a9a}
+.pill.not-started{background:#eee}
+.pill.excluded{background:#f2f2f2;color:#999}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);position:sticky;top:0;background:#fff;cursor:pointer;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover{background:#fdf3f6}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:12px 0;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 14px;font:inherit;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--mag);border-color:var(--mag);font-weight:700}
+.md h1,.md h2,.md h3{margin:16px 0 6px}.md p{margin:6px 0}.md ul{margin:6px 0 6px 20px;padding:0}.md table{margin:8px 0}
+.md pre{background:#2a2630;color:#f1ecf4;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px;margin:0}
+.md code{background:#f1ecf4;padding:1px 5px;border-radius:4px;font-size:13px}.md pre code{background:none;padding:0}
+.codewrap{position:relative;margin:8px 0}.codewrap .btn{position:absolute;right:8px;top:8px}
+.warn{background:#fff4e0;border:1px solid #f1d29a;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.bad{background:#fde8e6;border:1px solid #f1b9b4}
+.ok{background:#e6f5ec;border:1px solid #b5dcc6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpi div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;min-width:110px}
+.kpi b{display:block;font-size:22px;color:var(--mar)}.kpi span{font-size:12px;color:var(--mut)}
+.seg{display:inline-flex;border:1px solid #cfc8d3;border-radius:8px;overflow:hidden}.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--mar);color:#fff}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+.hist{font-size:13px;border-left:3px solid var(--line);padding-left:10px;margin:4px 0}
+.hide{display:none}
+.kw-dup{background:#fde8e6}
+.edit{width:100%;padding:4px 6px;border:1px solid transparent;border-radius:5px;font:inherit;background:transparent}.edit:hover,.edit:focus{border-color:#cfc8d3;background:#fff}
+</style>
+</head>
+<body>
+<header><h1>SOY <span>SEO Desk</span></h1><nav id="nav"></nav></header>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+/* SOY SEO Desk. Static page: holds no data. Talks to the private data repo through the GitHub API with a token kept in this browser. */
+const API = 'https://api.github.com/repos/';
+const DEFAULT_REPO = 'anandmenongrowth/soy-seo-desk-data';
+const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const S = {conn:LS.get('soy_conn',null), tab:LS.get('soy_tab','optimize'), inv:null, jobs:[], topics:null, kwFiles:[], brandFiles:[], job:null, page:null, filter:{q:'',type:'all',status:'all',sort:'title'}, mode:'text', poll:null};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const pad = n => String(n).padStart(2,'0');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- GitHub API ---------- */
+function gh(path,opt){opt=opt||{};return fetch(API+S.conn.repo+path,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+S.conn.token,Accept:'application/vnd.github+json',...(opt.headers||{})}})}
+async function list(dir){const r=await gh('/contents/'+encodeURI(dir));if(r.status===404)return[];if(!r.ok)throw new Error(dir+' '+r.status);const j=await r.json();return Array.isArray(j)?j:[]}
+async function raw(path){const r=await gh('/contents/'+encodeURI(path),{headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw new Error(path+' '+r.status);return r.text()}
+async function rawOr(path,d){try{return await raw(path)}catch(e){return d}}
+async function put(path,text,msg){let sha;const r0=await gh('/contents/'+encodeURI(path));if(r0.ok)sha=(await r0.json()).sha;const body={message:msg,content:b64e(text)};if(sha)body.sha=sha;const r=await gh('/contents/'+encodeURI(path),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('save failed '+r.status)}
+async function del(path,msg){const r0=await gh('/contents/'+encodeURI(path));if(!r0.ok)return;const sha=(await r0.json()).sha;const r=await gh('/contents/'+encodeURI(path),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,sha})});if(!r.ok)throw new Error('delete failed '+r.status)}
+function stamp(){const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())}
+function slugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/[\s-]+/).filter(Boolean).slice(0,5).join('-').slice(0,36)||'page'}
+async function command(action,slug,params,tag){const c={slug,action,params:params||{},handled:false,ts:new Date().toISOString(),by:S.conn.who||''};await put('commands/'+stamp()+'-'+(tag||slug).slice(0,40)+'-'+action+'.json',JSON.stringify(c,null,2)+'\n','app: '+action+' '+slug)}
+
+/* ---------- data loading ---------- */
+async function loadInv(){S.inv=JSON.parse(await raw('site/inventory.json'))}
+async function loadJobs(){
+  const dirs=(await list('jobs')).filter(d=>d.type==='dir').map(d=>d.name).sort().reverse().slice(0,20);
+  S.jobs=(await Promise.all(dirs.map(async n=>{const t=await rawOr('jobs/'+n+'/status.json','');try{return {id:n,...JSON.parse(t)}}catch(e){return {id:n,state:'queued'}}})));
+}
+async function loadTopics(){S.topics=JSON.parse(await rawOr('topics/topic-ideas.json','{"topics":[]}'))}
+async function loadKw(){S.kwFiles=(await list('keywords')).filter(f=>f.name.endsWith('.csv'))}
+async function loadBrand(){S.brandFiles=(await list('brand')).filter(f=>f.name.endsWith('.md'))}
+async function refreshAll(){try{await Promise.all([loadInv(),loadJobs(),loadTopics(),loadKw(),loadBrand()])}catch(e){toast('Load problem: '+e.message)}}
+
+/* ---------- markdown ---------- */
+function inline(t){return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>')}
+function md(src){
+  const lines=String(src||'').replace(/\r/g,'').split('\n');let out='',i=0;
+  while(i<lines.length){const l=lines[i];
+    if(/^```/.test(l)){let b=[];i++;while(i<lines.length&&!/^```/.test(lines[i])){b.push(lines[i]);i++}i++;const code=b.join('\n');out+='<div class="codewrap"><button class="btn sm sec" data-copy="'+esc(encodeURIComponent(code))+'">Copy</button><pre><code>'+esc(code)+'</code></pre></div>';continue}
+    if(/^\|/.test(l)&&/^\|?[\s:|-]+\|/.test(lines[i+1]||'')){const rows=[];while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++}const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());const h=cells(rows[0]);out+='<table><tr>'+h.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr>'+rows.slice(2).map(r=>'<tr>'+cells(r).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('')+'</table>';continue}
+    let m=l.match(/^(#{1,4})\s+(.*)/);if(m){out+='<h'+Math.min(m[1].length+1,4)+'>'+inline(m[2])+'</h'+Math.min(m[1].length+1,4)+'>';i++;continue}
+    if(/^\s*([-*]|\d+\.)\s+/.test(l)){out+='<ul>';while(i<lines.length&&/^\s*([-*]|\d+\.)\s+/.test(lines[i])){out+='<li>'+inline(lines[i].replace(/^\s*([-*]|\d+\.)\s+/,''))+'</li>';i++}out+='</ul>';continue}
+    if(!l.trim()){i++;continue}
+    let p=[];while(i<lines.length&&lines[i].trim()&&!/^(```|#{1,4}\s|\s*([-*]|\d+\.)\s|\|)/.test(lines[i])){p.push(lines[i]);i++}out+='<p>'+inline(p.join(' '))+'</p>';
+    if(!p.length)i++;
+  }return out}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(b){await copy(decodeURIComponent(b.dataset.copy))}});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copied')}}
+
+/* ---------- shell ---------- */
+const TABS=[['optimize','Optimize'],['pages','Pages'],['topics','Topics'],['keywords','Keywords'],['brand','Brand']];
+function nav(){$('#nav').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'<button data-tab="settings" class="'+(S.tab==='settings'?'on':'')+'">⚙</button>'}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.tab;LS.set('soy_tab',S.tab);S.job=null;S.page=null;render()}});
+function render(){nav();if(!S.conn){return connectView()}({optimize:optView,pages:pagesView,topics:topicsView,keywords:kwView,brand:brandView,settings:settingsView}[S.tab]||optView)()}
+function connectView(){
+  $('#app').innerHTML='<div class="card" style="max-width:520px;margin:40px auto"><h2>Connect</h2><p class="mut">This page stores nothing. It reads and writes the private data repo with a GitHub token that stays in this browser. Ask the owner for access to the repo, then create a fine-grained token limited to that repo with <b>Contents: read and write</b>.</p><label>Your name (for the page log)</label><input type="text" id="c_who" placeholder="e.g. Priya"><label>Repo (owner/name)</label><input type="text" id="c_repo" value="'+DEFAULT_REPO+'"><label>Token</label><input type="password" id="c_tok" placeholder="github_pat_..."><p><button class="btn" id="c_go">Connect</button></p></div>';
+  $('#c_go').onclick=async()=>{const who=$('#c_who').value.trim(),repo=$('#c_repo').value.trim(),token=$('#c_tok').value.trim();if(!repo||!token)return toast('Repo and token are needed');S.conn={repo,token,who};const r=await gh('');if(!r.ok){S.conn=null;return toast('Could not open that repo ('+r.status+'). Check the token and repo name.')}LS.set('soy_conn',S.conn);await boot()}}
+function settingsView(){$('#app').innerHTML='<div class="card"><h2>Settings</h2><p>Connected to <b>'+esc(S.conn&&S.conn.repo)+'</b> as <b>'+esc(S.conn&&S.conn.who||'(no name)')+'</b>.</p><p><button class="btn sec" id="rn">Change my name</button> <button class="btn sec" id="dc">Disconnect</button></p><p class="mut">Jobs run in GitHub Actions. If a job stays queued for more than a few minutes, open the repo, Actions tab, and check that the CLAUDE_CODE_OAUTH_TOKEN secret exists.</p></div>';
+  $('#dc').onclick=()=>{if(confirm('Disconnect this browser?')){LS.del('soy_conn');S.conn=null;render()}};$('#rn').onclick=()=>{const n=prompt('Your name',S.conn.who||'');if(n!=null){S.conn.who=n.trim();LS.set('soy_conn',S.conn);settingsView()}}}
+
+/* ---------- optimize ---------- */
+const TYPES=['','SERVICE','CONCEPT','PERSONAL','WORKSHOP','FAQ','HUB'];
+function pageOptions(sel){const ps=(S.inv?S.inv.pages:[]).filter(p=>!['excluded','removed'].includes(p.status)).sort((a,b)=>(a.title||a.id).localeCompare(b.title||b.id));return '<option value="">New page (not on the site yet)</option>'+ps.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===sel?' selected':'')+'>'+esc((p.title||p.id).slice(0,70))+' ['+esc(p.status)+']</option>').join('')}
+function optView(){
+  if(S.job)return jobView();
+  const pre=S.prefill||{};S.prefill=null;
+  $('#app').innerHTML='<div class="card"><h2>Optimize a page</h2><p class="mut">Paste finished content or give a live URL. You get the SEO title, meta description, headings, FAQ, alt text, schema and a WordPress-ready body. Original sentences are never rewritten.</p>'+
+  '<div class="seg"><button data-m="text" class="'+(S.mode==='text'?'on':'')+'">Paste content</button><button data-m="url" class="'+(S.mode==='url'?'on':'')+'">From a URL</button></div>'+
+  '<div class="row"><div><label>Which page is this?</label><select id="o_page">'+pageOptions(pre.page_id)+'</select></div><div><label>Page type (optional)</label><select id="o_type">'+TYPES.map(t=>'<option>'+t+'</option>').join('')+'</select></div></div>'+
+  (S.mode==='text'?'<label>Content (text or HTML, include image descriptions or URLs if you want alt text)</label><textarea id="o_text" placeholder="Paste the page content here">'+esc(pre.text||'')+'</textarea>':'<label>Page URL</label><input type="url" id="o_url" placeholder="https://theschoolofyou.in/..." value="'+esc(pre.url||'')+'"><p class="mut">The page is fetched by the server, so images, existing alt text, headings and links are all read.</p>')+
+  '<label>Notes for the optimizer (optional)</label><input type="text" id="o_note" placeholder="e.g. focus on Bangalore, next batch is Feb" value="'+esc(pre.note||'')+'"><p><button class="btn" id="o_go">Run optimization</button> <span class="mut">Takes about 3 to 10 minutes.</span></p><div id="o_warn"></div></div>'+
+  '<div class="card"><h2>Recent jobs <button class="btn sm sec" id="o_ref">Refresh</button></h2>'+jobTable()+'</div>';
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;optView()});
+  $('#o_ref').onclick=async()=>{await loadJobs();optView()};
+  document.querySelectorAll('[data-job]').forEach(r=>r.onclick=()=>openJob(r.dataset.job));
+  const sel=$('#o_page');sel.onchange=()=>{const p=S.inv.pages.find(x=>x.id===sel.value);if(p&&S.mode==='url'&&!$('#o_url').value)$('#o_url').value=p.url;if(p&&p.page_type)$('#o_type').value=p.page_type;const w=$('#o_warn');w.innerHTML=p&&p.primary_keyword?'<div class="warn">This page already has the primary keyword <b>'+esc(p.primary_keyword)+'</b> (status '+esc(p.status)+'). A new run will review and may replace it.</div>':''};if(pre.page_id)sel.onchange();
+  $('#o_go').onclick=runOptimize;
+  if(S.poll)clearInterval(S.poll);S.poll=setInterval(async()=>{if(S.tab==='optimize'&&!S.job&&S.jobs.some(j=>['queued','running'].includes(j.state))){await loadJobs();if(S.tab==='optimize'&&!S.job&&!document.activeElement.matches('textarea,input,select'))optView()}},12000)}
+function jobTable(){if(!S.jobs.length)return '<p class="mut">No jobs yet.</p>';return '<table><tr><th>Job</th><th>Status</th><th>Primary keyword</th><th>Started</th></tr>'+S.jobs.map(j=>'<tr class="click" data-job="'+esc(j.id)+'"><td>'+esc(j.id)+'<div class="mut">'+esc(j.url||j.page_id||'')+'</div></td><td><span class="pill '+esc(j.state)+'">'+esc(j.state)+'</span></td><td>'+esc(j.primary_keyword||'')+'</td><td class="mut">'+esc(j.started||'')+'</td></tr>').join('')+'</table>'}
+async function runOptimize(){
+  const pageId=$('#o_page').value,type=$('#o_type').value,note=$('#o_note').value.trim();let url='',text='';
+  if(S.mode==='url'){url=$('#o_url').value.trim();if(!/^https?:\/\/(www\.)?theschoolofyou\.in\//.test(url)&&!confirm('This URL is not on theschoolofyou.in. Continue?'))return;if(!url)return toast('Enter a URL')}else{text=$('#o_text').value;if(text.trim().length<80)return toast('Paste the page content first')}
+  const p=S.inv.pages.find(x=>x.id===pageId);const job=stamp().slice(2,13)+'-'+slugify(p?p.slug||p.id:(url.split('/').filter(Boolean).pop()||text.slice(0,40)));
+  const b=$('#o_go');b.disabled=true;b.textContent='Sending...';
+  try{
+    await put('jobs/'+job+'/status.json',JSON.stringify({state:'queued',mode:S.mode,url,page_id:pageId,started:new Date().toISOString().slice(0,16).replace('T',' '),by:S.conn.who||''},null,1)+'\n','app: queue '+job);
+    if(S.mode==='text')await put('jobs/'+job+'/input.txt',text,'app: input '+job);
+    await command('optimize',job,{mode:S.mode,url,text:'',page_id:pageId,page_type:type,note});
+    toast('Queued. The job appears below and updates itself.');await loadJobs();S.job=null;optView();
+  }catch(e){toast('Failed: '+e.message);b.disabled=false;b.textContent='Run optimization'}}
+const JOBFILES=[['package.md','Package'],['report.md','Report'],['final.html','WordPress HTML'],['schema.json','Schema'],['seo.json','Data']];
+async function openJob(id){S.job={id,tab:'package.md',files:{},meta:S.jobs.find(j=>j.id===id)||{}};optView();await loadJobFile()}
+async function loadJobFile(){const j=S.job;if(!j.files[j.tab]){j.files[j.tab]=await rawOr('jobs/'+j.id+'/'+j.tab,null);jobView()}}
+function jobView(){
+  const j=S.job,m=j.meta,f=j.files[j.tab];
+  const fin=['ready','needs-author'].includes(m.state);
+  let body;if(f==null&&!fin)body='<p class="mut">Nothing here yet. This file appears when the job finishes.</p>';else if(f==null)body='<p class="mut">Loading or not produced.</p>';else if(j.tab.endsWith('.md'))body='<div class="md">'+md(f)+'</div>';else body='<div class="codewrap"><button class="btn sm sec" data-copy="'+esc(encodeURIComponent(f))+'">Copy</button><pre style="background:#2a2630;color:#f1ecf4;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px">'+esc(f)+'</pre></div>';
+  const seo=j.files['seo.json']?safeJSON(j.files['seo.json']):null;
+  $('#app').innerHTML='<div class="card"><p><button class="btn sm sec" id="j_back">← All jobs</button></p><h2>'+esc(j.id)+' <span class="pill '+esc(m.state)+'">'+esc(m.state)+'</span></h2>'+
+  (m.error?'<div class="warn bad">'+esc(m.error)+'</div>':'')+
+  (m.conflicts?'<div class="warn bad"><b>Keyword conflict</b>: '+m.conflicts+' other page(s) already use this primary keyword. See the Report tab.</div>':'')+
+  (m.state==='needs-author'?'<div class="warn">'+(m.author_actions||'Some')+' item(s) need the author before this can be published. See Author actions in the Package tab.</div>':'')+
+  (m.primary_keyword?'<p><b>Primary keyword:</b> '+esc(m.primary_keyword)+(m.page_id?' &nbsp;·&nbsp; <b>Page:</b> '+esc(m.page_id):'')+'</p>':'')+
+  '<div class="tabs">'+JOBFILES.map(t=>'<button data-ft="'+t[0]+'" class="'+(j.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+body+
+  '<p style="margin-top:14px">'+(fin&&m.page_id?'<button class="btn" id="j_applied">Mark as applied in WordPress</button> ':'')+'<button class="btn sec" id="j_reload">Reload</button> <button class="btn sec" id="j_del">Delete job</button></p></div>';
+  $('#j_back').onclick=async()=>{S.job=null;await loadJobs();optView()};
+  document.querySelectorAll('[data-ft]').forEach(b=>b.onclick=async()=>{j.tab=b.dataset.ft;jobView();await loadJobFile()});
+  $('#j_reload').onclick=async()=>{const st=await rawOr('jobs/'+j.id+'/status.json','{}');j.meta={id:j.id,...safeJSON(st)};j.files={};jobView();await loadJobFile()};
+  const ap=$('#j_applied');if(ap)ap.onclick=async()=>{await command('page-update',m.page_id,{fields:{status:'applied'},note:'Applied in WordPress from job '+j.id+(S.conn.who?' by '+S.conn.who:'')});toast('Marked. The register updates in about a minute.')};
+  $('#j_del').onclick=async()=>{if(confirm('Delete this job and its files?')){await command('job-delete',j.id,{});S.jobs=S.jobs.filter(x=>x.id!==j.id);S.job=null;optView()}}}
+function safeJSON(t){try{return JSON.parse(t)}catch(e){return null}}
+
+/* ---------- pages (register) ---------- */
+const PSTAT=['not-started','needs-author','optimized','applied','planned','removed','excluded'];
+function pagesView(){
+  if(S.page)return pageDetail();
+  const all=S.inv?S.inv.pages:[];const f=S.filter;
+  const kwc={};all.filter(p=>p.status!=='excluded'&&p.primary_keyword).forEach(p=>{const k=p.primary_keyword.toLowerCase().trim();(kwc[k]=kwc[k]||[]).push(p.id)});
+  const live=all.filter(p=>!['excluded','removed','planned'].includes(p.status));
+  const cnt=s=>live.filter(p=>p.status===s).length;
+  let rows=all.filter(p=>(f.type==='all'||p.type===f.type)&&(f.status==='all'?!['excluded'].includes(p.status):p.status===f.status)&&(!f.q||(p.title+' '+p.url+' '+p.primary_keyword).toLowerCase().includes(f.q.toLowerCase())));
+  rows.sort((a,b)=>String(a[f.sort]||'').localeCompare(String(b[f.sort]||'')));
+  const types=[...new Set(all.map(p=>p.type))];
+  const dups=Object.values(kwc).filter(v=>v.length>1).length;
+  const nosm=all.filter(p=>p.in_sitemap===false&&!['excluded','removed','planned'].includes(p.status));
+  $('#app').innerHTML='<div class="kpi"><div><b>'+live.length+'</b><span>live pages tracked</span></div><div><b>'+cnt('not-started')+'</b><span>not started</span></div><div><b>'+(cnt('optimized')+cnt('needs-author'))+'</b><span>optimized, awaiting WordPress</span></div><div><b>'+cnt('applied')+'</b><span>applied</span></div><div><b style="color:'+(dups?'var(--bad)':'var(--ok)')+'">'+dups+'</b><span>duplicate keywords</span></div></div>'+
+  (nosm.length?'<div class="warn"><b>Not in the sitemap:</b> '+nosm.map(p=>esc(p.title||p.id)).join(', ')+'. These pages are live and indexable but missing from the Rank Math page sitemap. Check the sitemap cache or Rank Math settings.</div>':'')+
+  '<div class="card"><div class="row" style="align-items:end"><div><label>Search</label><input type="text" id="p_q" value="'+esc(f.q)+'" placeholder="title, URL, keyword"></div><div><label>Type</label><select id="p_t"><option value="all">All</option>'+types.map(t=>'<option'+(f.type===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div><label>Status</label><select id="p_s"><option value="all">All (not excluded)</option>'+PSTAT.map(t=>'<option'+(f.status===t?' selected':'')+'>'+t+'</option>').join('')+'</select></div><div style="flex:0"><button class="btn sec" id="p_scan">Scan site</button></div></div>'+
+  '<p class="mut">'+rows.length+' shown. Click a row for the log, edit keywords, or optimize. "Scan site" adds new pages from the sitemap and refreshes live titles.</p>'+
+  '<div style="overflow:auto;max-height:70vh"><table><tr><th data-sort="title">Page</th><th data-sort="type">Type</th><th data-sort="status">Status</th><th data-sort="primary_keyword">Primary keyword</th><th data-sort="last_optimized">Optimized</th></tr>'+rows.map(p=>{const d=p.primary_keyword&&kwc[p.primary_keyword.toLowerCase().trim()].length>1;return '<tr class="click'+(d?' kw-dup':'')+'" data-pid="'+esc(p.id)+'"><td><b>'+esc(p.title||p.id)+'</b><div class="mut">'+esc((p.url||'').replace('https://theschoolofyou.in',''))+'</div></td><td>'+esc(p.type)+'</td><td><span class="pill '+esc(p.status)+'">'+esc(p.status)+'</span></td><td>'+esc(p.primary_keyword||'')+(d?' <span class="pill failed">duplicate</span>':'')+'</td><td class="mut">'+esc(p.last_optimized||'')+'</td></tr>'}).join('')+'</table></div></div>';
+  $('#p_q').oninput=e=>{f.q=e.target.value;clearTimeout(pagesView.t);pagesView.t=setTimeout(()=>{pagesView();const q=$('#p_q');q.focus();q.setSelectionRange(99,99)},250)};
+  $('#p_t').onchange=e=>{f.type=e.target.value;pagesView()};$('#p_s').onchange=e=>{f.status=e.target.value;pagesView()};
+  document.querySelectorAll('[data-sort]').forEach(h=>h.onclick=()=>{f.sort=h.dataset.sort;pagesView()});
+  document.querySelectorAll('[data-pid]').forEach(r=>r.onclick=()=>{S.page=r.dataset.pid;pagesView()});
+  $('#p_scan').onclick=async()=>{await command('scan','site',{limit:400});toast('Scan queued. Reload this tab in a few minutes.')}}
+function pageDetail(){
+  const p=S.inv.pages.find(x=>x.id===S.page);if(!p){S.page=null;return pagesView()}
+  const other=S.inv.pages.filter(x=>x.id!==p.id&&x.primary_keyword&&p.primary_keyword&&x.primary_keyword.toLowerCase().trim()===p.primary_keyword.toLowerCase().trim());
+  const fld=(k,l,ta)=>'<label>'+l+'</label>'+(ta?'<textarea id="f_'+k+'" style="min-height:70px">'+esc(p[k]||'')+'</textarea>':'<input type="text" id="f_'+k+'" value="'+esc(Array.isArray(p[k])?p[k].join(', '):p[k]||'')+'">');
+  $('#app').innerHTML='<div class="card"><p><button class="btn sm sec" id="d_back">← All pages</button></p><h2>'+esc(p.title||p.id)+' <span class="pill '+esc(p.status)+'">'+esc(p.status)+'</span></h2><p><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.url)+'</a> · '+esc(p.type)+(p.in_sitemap===false?' · <b style="color:var(--bad)">not in sitemap</b>':'')+'</p>'+
+  (other.length?'<div class="warn bad"><b>Duplicate primary keyword</b> with '+other.map(o=>esc(o.title||o.id)).join(', ')+'. Two pages should not compete for one keyword.</div>':'')+
+  (p.live_title?'<div class="warn ok" style="background:#f4f0f7;border-color:#ddd3e6"><b>Live now:</b> '+esc(p.live_title)+'<br><span class="mut">'+esc(p.live_description||'no meta description')+'</span></div>':'')+
+  '<div class="grid2"><div>'+fld('primary_keyword','Primary keyword')+fld('secondary_keywords','Secondary keywords (comma separated)')+fld('seo_title','SEO title')+fld('meta_description','Meta description',1)+'</div><div>'+
+  '<label>Status</label><select id="f_status">'+PSTAT.map(s=>'<option'+(p.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select>'+'<label>Type</label><input type="text" id="f_type" value="'+esc(p.type)+'">'+fld('notes','Notes',1)+
+  (p.last_job?'<p class="mut">Last job: <a href="#" id="d_job">'+esc(p.last_job)+'</a></p>':'')+'</div></div>'+
+  '<p><button class="btn" id="d_save">Save</button> <button class="btn sec" id="d_opt">Optimize this page</button></p>'+
+  '<h3>Page log</h3>'+((p.history||[]).slice().reverse().map(h=>'<div class="hist"><b>'+esc(h.event)+'</b> · '+esc(h.ts)+(h.job?' · '+esc(h.job):'')+'<br>'+esc(h.note)+'</div>').join('')||'<p class="mut">No history yet.</p>')+'</div>';
+  $('#d_back').onclick=()=>{S.page=null;pagesView()};
+  $('#d_opt').onclick=()=>{S.prefill={page_id:p.id,url:p.url};S.mode='url';S.tab='optimize';S.page=null;LS.set('soy_tab','optimize');render()};
+  const dj=$('#d_job');if(dj)dj.onclick=e=>{e.preventDefault();S.tab='optimize';S.page=null;render();openJob(p.last_job)};
+  $('#d_save').onclick=async()=>{const fields={primary_keyword:$('#f_primary_keyword').value.trim(),secondary_keywords:$('#f_secondary_keywords').value.split(',').map(s=>s.trim()).filter(Boolean),seo_title:$('#f_seo_title').value.trim(),meta_description:$('#f_meta_description').value.trim(),status:$('#f_status').value,type:$('#f_type').value.trim(),notes:$('#f_notes').value.trim()};
+    const dup=S.inv.pages.find(x=>x.id!==p.id&&fields.primary_keyword&&x.primary_keyword&&x.primary_keyword.toLowerCase().trim()===fields.primary_keyword.toLowerCase());if(dup)return toast('Blocked: "'+fields.primary_keyword+'" is already the primary keyword of '+(dup.title||dup.id));
+    Object.assign(p,fields);await command('page-update',p.id,{fields,note:S.conn.who?'by '+S.conn.who:''});toast('Saved. The log updates in about a minute.')}}
+
+/* ---------- topics ---------- */
+function topicsView(){
+  const ts=(S.topics&&S.topics.topics)||[];const sug=ts.filter(t=>t.status==='suggested'),acc=ts.filter(t=>t.status==='accepted'),rej=ts.filter(t=>t.status==='rejected');
+  const card=t=>'<div class="card"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><div><b>'+esc(t.title)+'</b> <span class="pill">'+esc(t.page_type||'')+'</span> <span class="pill">'+esc(t.funnel_stage||'')+'</span> '+(t.action==='optimize-existing'?'<span class="pill running">improve existing: '+esc(t.existing_page_id||'')+'</span>':'')+'<div class="mut">Primary keyword: <b>'+esc(t.primary_keyword)+'</b>'+(t.secondary_keywords&&t.secondary_keywords.length?' · '+esc(t.secondary_keywords.join(', ')):'')+'</div></div><div class="mut" style="text-align:right">'+(t.volume!=null?'Volume <b>'+esc(t.volume)+'</b>':'No volume data')+(t.trend?' · '+esc(t.trend):'')+'<br>'+esc(t.evidence||'')+' · P'+esc(t.priority||'')+'</div></div><p>'+esc(t.rationale||'')+'</p><details><summary class="mut">Brief and links</summary><div class="md">'+md(t.brief||'')+'</div><p class="mut">Link to: '+esc((t.link_to||[]).join(', '))+' · Link from: '+esc((t.link_from||[]).join(', '))+'</p></details>'+
+    (t.status==='suggested'?'<p><button class="btn sm" data-acc="'+esc(t.id)+'">Accept</button> <button class="btn sm sec" data-rej="'+esc(t.id)+'">Reject</button></p>':t.status==='accepted'?'<p><button class="btn sm" data-write="'+esc(t.id)+'">Write this page</button> <span class="pill planned">planned</span></p>':'')+'</div>';
+  $('#app').innerHTML='<div class="card"><h2>Topic ideas</h2><p class="mut">New pages and posts that would add organic traffic without duplicating anything already on the site. Each idea is checked against the page register and the keyword data you uploaded. Accepting an idea reserves its keyword in the register.</p><div class="row" style="align-items:end"><div style="flex:3"><label>Focus (optional)</label><input type="text" id="t_note" placeholder="e.g. organisational development, psychodrama, Love theme 2027"></div><div><label>How many</label><select id="t_n"><option>8</option><option selected>12</option><option>20</option></select></div><div style="flex:0"><button class="btn" id="t_go">Generate ideas</button></div></div><p class="mut">Last updated '+esc((S.topics&&S.topics.updated)||'never')+'. Takes 5 to 10 minutes.</p></div>'+
+  '<h2>Suggested ('+sug.length+')</h2>'+(sug.map(card).join('')||'<p class="mut">None yet. Upload keyword data first for volume-backed ideas, then generate.</p>')+'<h2>Accepted ('+acc.length+')</h2>'+acc.map(card).join('')+(rej.length?'<details><summary class="mut">Rejected ('+rej.length+')</summary>'+rej.map(t=>'<p class="mut">'+esc(t.title)+' ('+esc(t.primary_keyword)+')</p>').join('')+'</details>':'');
+  $('#t_go').onclick=async()=>{await command('topics','topics',{note:$('#t_note').value.trim(),count:+$('#t_n').value});toast('Queued. Come back in a few minutes and reload.')};
+  document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=async()=>{await command('topic-accept',b.dataset.acc,{});const t=ts.find(x=>x.id===b.dataset.acc);t.status='accepted';topicsView();toast('Accepted')});
+  document.querySelectorAll('[data-rej]').forEach(b=>b.onclick=async()=>{await command('topic-reject',b.dataset.rej,{});ts.find(x=>x.id===b.dataset.rej).status='rejected';topicsView()});
+  document.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.write);S.prefill={page_id:'planned-'+t.id,note:'New page. Primary keyword to use: '+t.primary_keyword+'. Brief: '+(t.brief||'').replace(/\n/g,' ')};S.mode='text';S.tab='optimize';LS.set('soy_tab','optimize');render()})}
+
+/* ---------- keywords ---------- */
+async function kwView(){
+  const seeds=await rawOr('brand/seed-keywords.md','');const bench=await rawOr('brand/benchmarks.md','');
+  $('#app').innerHTML='<div class="card"><h2>Keyword data</h2><p class="mut">Upload CSV exports (Keyword Planner, Search Console, Semrush, Ahrefs). Every optimization and topic run reads all files here. No file, no volumes: the tool never invents numbers.</p><input type="file" id="k_file" accept=".csv" multiple> <button class="btn" id="k_up">Upload</button><h3>Files</h3>'+(S.kwFiles.length?'<table>'+S.kwFiles.map(f=>'<tr><td>'+esc(f.name)+'</td><td class="mut">'+Math.round(f.size/1024)+' KB</td><td><button class="btn sm sec" data-kd="'+esc(f.name)+'">Delete</button></td></tr>').join('')+'</table>':'<p class="mut">None uploaded yet.</p>')+'</div>'+
+  '<div class="card"><h2>Seed keywords to pull data for</h2><div class="md">'+md(seeds)+'</div></div><div class="card"><h2>Benchmark sites</h2><div class="md">'+md(bench)+'</div></div>';
+  $('#k_up').onclick=async()=>{const fs=[...$('#k_file').files];if(!fs.length)return toast('Choose a CSV first');for(const f of fs){const t=await f.text();await put('keywords/'+f.name.replace(/[^\w.\-]/g,'_'),t,'app: keywords '+f.name)}await loadKw();toast('Uploaded');kwView()};
+  document.querySelectorAll('[data-kd]').forEach(b=>b.onclick=async()=>{if(confirm('Delete '+b.dataset.kd+'?')){await del('keywords/'+b.dataset.kd,'app: remove keywords');await loadKw();kwView()}})}
+
+/* ---------- brand ---------- */
+async function brandView(){
+  const sel=S.brandSel||'business.md';const txt=await rawOr('brand/'+sel,'');
+  $('#app').innerHTML='<div class="card"><h2>Brand and rules</h2><p class="mut">The business context, objectives and SEO rules the optimizer follows. Items marked CONFIRM need the owner. Edits apply from the next run.</p><div class="row" style="align-items:end"><div><label>File</label><select id="b_f">'+S.brandFiles.map(f=>'<option'+(f.name===sel?' selected':'')+'>'+esc(f.name)+'</option>').join('')+'</select></div><div style="flex:0"><button class="btn" id="b_save">Save</button></div></div><textarea id="b_t" style="min-height:60vh;font-family:ui-monospace,Consolas,monospace;font-size:13px">'+esc(txt)+'</textarea></div>';
+  $('#b_f').onchange=e=>{S.brandSel=e.target.value;brandView()};$('#b_save').onclick=async()=>{await put('brand/'+sel,$('#b_t').value,'app: edit brand/'+sel+(S.conn.who?' ('+S.conn.who+')':''));toast('Saved')}}
+
+/* ---------- boot ---------- */
+async function boot(){if(!S.conn)return render();$('#app').innerHTML='<p class="mut">Loading…</p>';await refreshAll();render()}
+boot();
+</script>
+</body>
+</html>
